@@ -1,0 +1,8 @@
+# .htaccess for the document root of is-candar.org on valueserver (157.7.184.15),
+# used when is-candar.org points to valueserver instead of GitHub Pages.
+# Sends every URL (path and query, http and https, is-candar.org and www) to the
+# same path on https://is-candar.github.io/ with a permanent redirect.
+# Old DokuWiki URLs (doku.php?id=..., lib/exe/fetch.php?media=...) keep their query;
+# the 404 page of is-candar.github.io maps them to the new pages.
+RewriteEngine On
+RewriteRule ^(.*)$ https://is-candar.github.io/$1 [R=301,L]

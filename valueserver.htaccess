@@ -4,5 +4,7 @@
 # same path on https://is-candar.github.io/ with a permanent redirect.
 # Old DokuWiki URLs (doku.php?id=..., lib/exe/fetch.php?media=...) keep their query;
 # the 404 page of is-candar.github.io maps them to the new pages.
+# /.well-known/ is left alone so that the free SSL certificate can be issued and renewed.
 RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.*)$ https://is-candar.github.io/$1 [R=301,L]
